@@ -11,7 +11,7 @@ import image_interface_pb2_grpc
 
 
 # IP-Adresse deines Windows-Laptops
-SERVER_ADDRESS = "141.19.179.147"
+SERVER_ADDRESS = "141.19.155.179"
 SERVER_PORT = 4321
 
 FPS = 10
@@ -24,6 +24,7 @@ stop_event = threading.Event()
 
 def video_callback(dev, data, timestamp):
     global latest_rgb
+    print("hallo Gladys")
     with frame_lock:
         latest_rgb = np.ascontiguousarray(data).copy()
 
@@ -103,13 +104,15 @@ def main():
             freenect.runloop(
                 video=video_callback,
                 depth=depth_callback
-            )
+                )
         except KeyboardInterrupt:
             print("\nLivestream wird beendet.")
         finally:
             stop_event.set()
             sender_thread.join(timeout=3)
 
+print(video_callback)
+print(depth_callback)
 
 if __name__ == "__main__":
     main()
